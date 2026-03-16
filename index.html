@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sabor Local - Comida Mineira</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Splash Screen / Loading -->
+        <div id="splash-screen" class="splash-screen">
+            <div class="splash-content">
+                <div class="logo-container">
+                    <i class="fas fa-utensils logo-icon"></i>
+                </div>
+                <h1 class="restaurant-name">Sabor Local</h1>
+                <p class="restaurant-tagline">Comida mineira de verdade</p>
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+
+        <!-- Auth Screens (Login/Signup) -->
+        <div id="auth-screen" class="auth-screen hidden">
+            <div class="auth-header">
+                <div class="logo-small">
+                    <i class="fas fa-utensils"></i>
+                    <span>Sabor Local</span>
+                </div>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" id="login-tab">Entrar</button>
+                <button class="tab-btn" id="signup-tab">Cadastrar</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="auth-form active">
+                <h2>Bem-vindo de volta!</h2>
+                <p class="form-subtitle">Faça login para continuar</p>
+                
+                <div class="input-group">
+                    <label for="login-email">
+                        <i class="fas fa-envelope"></i>
+                    </label>
+                    <input type="email" id="login-email" placeholder="E-mail" class="form-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="login-password">
+                        <i class="fas fa-lock"></i>
+                    </label>
+                    <input type="password" id="login-password" placeholder="Senha" class="form-input">
+                    <button class="password-toggle" type="button">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                
+                <button class="btn-primary" id="login-btn">Entrar</button>
+                
+                <div class="auth-divider">
+                    <span>ou</span>
+                </div>
+                
+                <button class="btn-google">
+                    <i class="fab fa-google"></i>
+                    Continuar com Google
+                </button>
+            </div>
+
+            <!-- Signup Form (Step 1) -->
+            <div id="signup-form" class="auth-form">
+                <h2>Criar conta</h2>
+                <p class="form-subtitle">Preencha seus dados</p>
+                
+                <div class="input-group">
+                    <label for="signup-name">
+                        <i class="fas fa-user"></i>
+                    </label>
+                    <input type="text" id="signup-name" placeholder="Nome completo" class="form-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="signup-email">
+                        <i class="fas fa-envelope"></i>
+                    </label>
+                    <input type="email" id="signup-email" placeholder="E-mail" class="form-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="signup-phone">
+                        <i class="fas fa-phone"></i>
+                    </label>
+                    <input type="tel" id="signup-phone" placeholder="Celular (11) 99999-9999" class="form-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="signup-password">
+                        <i class="fas fa-lock"></i>
+                    </label>
+                    <input type="password" id="signup-password" placeholder="Senha" class="form-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="signup-confirm-password">
+                        <i class="fas fa-lock"></i>
+                    </label>
+                    <input type="password" id="signup-confirm-password" placeholder="Confirmar senha" class="form-input">
+                </div>
+                
+                <button class="btn-primary" id="signup-next-btn">Continuar</button>
+            </div>
+
+            <!-- Signup Step 2 - Verification Code -->
+            <div id="verification-form" class="auth-form hidden">
+                <h2>Verifique seu celular</h2>
+                <p class="form-subtitle">Enviamos um código para <span id="phone-display"></span></p>
+                
+                <div class="code-input-container">
+                    <input type="text" maxlength="1" class="code-input" id="code-1">
+                    <input type="text" maxlength="1" class="code-input" id="code-2">
+                    <input type="text" maxlength="1" class="code-input" id="code-3">
+                    <input type="text" maxlength="1" class="code-input" id="code-4">
+                    <input type="text" maxlength="1" class="code-input" id="code-5">
+                    <input type="text" maxlength="1" class="code-input" id="code-6">
+                </div>
+                
+                <p class="resend-code">Não recebeu? <a href="#" id="resend-code">Reenviar código</a></p>
+                
+                <button class="btn-primary" id="verify-code-btn">Verificar</button>
+            </div>
+
+            <!-- Signup Step 3 - Address -->
+            <div id="address-form" class="auth-form hidden">
+                <h2>Endereço de entrega</h2>
+                <p class="form-subtitle">Onde vamos entregar seu pedido?</p>
+                
+                <div class="input-group">
+                    <label for="address-cep">
+                        <i class="fas fa-map-pin"></i>
+                    </label>
+                    <input type="text" id="address-cep" placeholder="CEP" class="form-input" maxlength="9">
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group half">
+                        <label for="address-street">
+                            <i class="fas fa-road"></i>
+                        </label>
+                        <input type="text" id="address-street" placeholder="Rua" class="form-input">
+                    </div>
+                    
+                    <div class="input-group quarter">
+                        <input type="text" id="address-number" placeholder="Nº" class="form-input">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="address-complement">
+                        <i class="fas fa-home"></i>
+                    </label>
+                    <input type="text" id="address-complement" placeholder="Complemento (opcional)" class="form-input">
+                </div>
+                
+                <div class="input-group">
+                    <label for="address-neighborhood">
+                        <i class="fas fa-location-dot"></i>
+                    </label>
+                    <input type="text" id="address-neighborhood" placeholder="Bairro" class="form-input">
+                </div>
+                
+                <div class="input-row">
+                    <div class="input-group half">
+                        <label for="address-city">
+                            <i class="fas fa-city"></i>
+                        </label>
+                        <input type="text" id="address-city" placeholder="Cidade" class="form-input">
+                    </div>
+                    
+                    <div class="input-group quarter">
+                        <input type="text" id="address-state" placeholder="UF" class="form-input" maxlength="2">
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="address-default" checked>
+                    <label for="address-default">Usar como endereço principal</label>
+                </div>
+                
+                <button class="btn-primary" id="complete-signup-btn">Finalizar cadastro</button>
+            </div>
+        </div>
+
+        <!-- Main App (Authenticated) -->
+        <div id="main-app" class="main-app hidden">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="menu-btn" id="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="header-logo">
+                        <i class="fas fa-utensils"></i>
+                        <span>Sabor Local</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn" id="search-toggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="icon-btn" id="cart-btn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Side Menu -->
+            <div id="side-menu" class="side-menu hidden">
+                <div class="menu-header">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="user-name-display">Carregando...</span>
+                            <span class="user-email" id="user-email-display"></span>
+                        </div>
+                    </div>
+                    <button class="close-menu" id="close-menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <nav class="menu-nav">
+                    <a href="#" class="menu-item active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Início</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="orders">
+                        <i class="fas fa-clock"></i>
+                        <span>Meus Pedidos</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="addresses">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Endereços</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="payment">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Formas de Pagamento</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="fidelity">
+                        <i class="fas fa-star"></i>
+                        <span>Programa de Fidelidade</span>
+                        <span class="badge">250 pts</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="profile">
+                        <i class="fas fa-user-cog"></i>
+                        <span>Meu Perfil</span>
+                    </a>
+                    <a href="#" class="menu-item" data-page="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Ajuda</span>
+                    </a>
+                </nav>
+                
+                <div class="menu-footer">
+                    <button class="logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Sair</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div id="search-bar" class="search-bar hidden">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar pratos..." id="search-input">
+                    <button class="close-search" id="close-search">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <main class="content" id="content-area">
+                <!-- Home Page -->
+                <div id="home-page" class="page active">
+                    <!-- Welcome Banner -->
+                    <div class="welcome-banner">
+                        <h2>Olá, <span id="welcome-name">Cliente</span>!</h2>
+                        <p>O que vamos pedir hoje?</p>
+                    </div>
+                    
+                    <!-- Promo Banner -->
+                    <div class="promo-banner">
+                        <div class="promo-content">
+                            <span class="promo-tag">PROMOÇÃO</span>
+                            <h3>Combo Família</h3>
+                            <p>Feijoada completa + 4 sucos</p>
+                            <span class="promo-price">R$ 89,90</span>
+                            <span class="promo-old-price">R$ 129,90</span>
+                        </div>
+                        <div class="promo-image">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Categories -->
+                    <div class="categories-section">
+                        <h3>Categorias</h3>
+                        <div class="categories-scroll">
+                            <div class="category-item" data-category="todos">
+                                <div class="category-icon">
+                                    <i class="fas fa-utensils"></i>
+                                </div>
+                                <span>Todos</span>
+                            </div>
+                            <div class="category-item" data-category="pratos">
+                                <div class="category-icon">
+                                    <i class="fas fa-drumstick-bite"></i>
+                                </div>
+                                <span>Pratos</span>
+                            </div>
+                            <div class="category-item" data-category="bebidas">
+                                <div class="category-icon">
+                                    <i class="fas fa-wine-glass-alt"></i>
+                                </div>
+                                <span>Bebidas</span>
+                            </div>
+                            <div class="category-item" data-category="sobremesas">
+                                <div class="category-icon">
+                                    <i class="fas fa-cake"></i>
+                                </div>
+                                <span>Sobremesas</span>
+                            </div>
+                            <div class="category-item" data-category="promocoes">
+                                <div class="category-icon">
+                                    <i class="fas fa-tags"></i>
+                                </div>
+                                <span>Promoções</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Featured Items -->
+                    <div class="featured-section">
+                        <div class="section-header">
+                            <h3>Pratos Mineiros</h3>
+                            <a href="#" class="view-all">Ver todos</a>
+                        </div>
+                        
+                        <div class="products-grid" id="products-grid">
+                            <!-- Products will be loaded here via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cart Page -->
+                <div id="cart-page" class="page">
+                    <h2 class="page-title">Meu Carrinho</h2>
+                    
+                    <div class="cart-items" id="cart-items-container">
+                        <!-- Cart items will be loaded here -->
+                        <div class="empty-cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <p>Seu carrinho está vazio</p>
+                            <button class="btn-secondary" id="continue-shopping">Continuar comprando</button>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary hidden" id="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal">R$ 0,00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Taxa de entrega</span>
+                            <span id="delivery-fee">R$ 5,00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="cart-total">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="delivery-address">
+                            <h4>Endereço de entrega</h4>
+                            <div class="address-selector" id="address-selector">
+                                <select id="address-select">
+                                    <option>Rua dos Andradas, 123 - Centro</option>
+                                    <option>Av. Paulista, 1000 - Bela Vista</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-method">
+                            <h4>Forma de pagamento</h4>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="pix" checked>
+                                    <span>PIX</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card">
+                                    <span>Cartão de Crédito</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card-debit">
+                                    <span>Cartão de Débito</span>
+                                </label>
+                            </div>
+                            
+                            <div id="card-selector" class="card-selector hidden">
+                                <select id="saved-cards">
+                                    <option>•••• 1234 (Mastercard)</option>
+                                    <option>•••• 5678 (Visa)</option>
+                                </select>
+                                <a href="#" class="add-card-link">+ Adicionar cartão</a>
+                            </div>
+                            
+                            <div id="pix-instructions" class="pix-instructions">
+                                <p>Você receberá um código PIX para pagamento após finalizar o pedido.</p>
+                            </div>
+                        </div>
+                        
+                        <button class="btn-primary btn-large" id="checkout-btn">Finalizar Pedido</button>
+                    </div>
+                </div>
+
+                <!-- Orders Page -->
+                <div id="orders-page" class="page">
+                    <h2 class="page-title">Meus Pedidos</h2>
+                    
+                    <div class="orders-list" id="orders-list">
+                        <!-- Order items will be loaded here -->
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Pedido #12345</span>
+                                <span class="order-status delivered">Entregue</span>
+                            </div>
+                            <div class="order-details">
+                                <div class="order-items">2 itens • Feijoada, Suco de Laranja</div>
+                                <div class="order-date">16/03/2026 19:30</div>
+                                <div class="order-total">Total: R$ 67,80</div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Pedido #12344</span>
+                                <span class="order-status preparing">Em preparo</span>
+                            </div>
+                            <div class="order-details">
+                                <div class="order-items">3 itens • Pão de Queijo, Tutu, Suco</div>
+                                <div class="order-date">16/03/2026 18:15</div>
+                                <div class="order-total">Total: R$ 45,50</div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-item">
+                            <div class="order-header">
+                                <span class="order-id">Pedido #12343</span>
+                                <span class="order-status onway">A caminho</span>
+                            </div>
+                            <div class="order-details">
+                                <div class="order-items">1 item • Frango com Quiabo</div>
+                                <div class="order-date">16/03/2026 17:45</div>
+                                <div class="order-total">Total: R$ 32,90</div>
+                                <div class="tracking-link">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <a href="#" class="track-order">Rastrear entrega</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fidelity Page -->
+                <div id="fidelity-page" class="page">
+                    <h2 class="page-title">Programa de Fidelidade</h2>
+                    
+                    <div class="fidelity-card">
+                        <div class="points-display">
+                            <span class="points-label">Seus pontos</span>
+                            <span class="points-value">250</span>
+                        </div>
+                        <div class="points-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                            <span>Faltam 250 pontos para R$ 20 de desconto</span>
+                        </div>
+                    </div>
+                    
+                    <div class="rewards-section">
+                        <h3>Recompensas disponíveis</h3>
+                        
+                        <div class="reward-item">
+                            <div class="reward-info">
+                                <h4>R$ 10 de desconto</h4>
+                                <p>100 pontos</p>
+                            </div>
+                            <button class="btn-small">Resgatar</button>
+                        </div>
+                        
+                        <div class="reward-item">
+                            <div class="reward-info">
+                                <h4>R$ 20 de desconto</h4>
+                                <p>200 pontos</p>
+                            </div>
+                            <button class="btn-small">Resgatar</button>
+                        </div>
+                        
+                        <div class="reward-item">
+                            <div class="reward-info">
+                                <h4>Prato grátis (até R$ 35)</h4>
+                                <p>300 pontos</p>
+                            </div>
+                            <button class="btn-small disabled">Indisponível</button>
+                        </div>
+                    </div>
+                    
+                    <div class="points-history">
+                        <h3>Histórico de pontos</h3>
+                        
+                        <div class="history-item">
+                            <div class="history-desc">Pedido #12345</div>
+                            <div class="history-date">16/03/2026</div>
+                            <div class="history-points positive">+12</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-desc">Desconto resgatado</div>
+                            <div class="history-date">10/03/2026</div>
+                            <div class="history-points negative">-100</div>
+                        </div>
+                        
+                        <div class="history-item">
+                            <div class="history-desc">Pedido #12340</div>
+                            <div class="history-date">08/03/2026</div>
+                            <div class="history-points positive">+8</div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>Início</span>
+                </button>
+                <button class="nav-item" data-page="orders">
+                    <i class="fas fa-clock"></i>
+                    <span>Pedidos</span>
+                </button>
+                <button class="nav-item" data-page="fidelity">
+                    <i class="fas fa-star"></i>
+                    <span>Pontos</span>
+                </button>
+                <button class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Modal for Product Details -->
+        <div id="product-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-product-name">Feijoada Mineira</h3>
+                    <button class="close-modal" id="close-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="product-image-large">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <p id="modal-product-description">Feijoada completa com couve, laranja, arroz e farofa.</p>
+                    <div class="product-price" id="modal-product-price">R$ 42,90</div>
+                    
+                    <div class="customization-section">
+                        <h4>Personalização</h4>
+                        <div class="customization-option">
+                            <input type="checkbox" id="extra-bacon">
+                            <label for="extra-bacon">Adicional de bacon (+R$ 5,00)</label>
+                        </div>
+                        <div class="customization-option">
+                            <input type="checkbox" id="no-cilantro">
+                            <label for="no-cilantro">Sem coentro</label>
+                        </div>
+                        <div class="customization-option">
+                            <input type="radio" name="rice-type" id="white-rice" checked>
+                            <label for="white-rice">Arroz branco</label>
+                        </div>
+                        <div class="customization-option">
+                            <input type="radio" name="rice-type" id="brown-rice">
+                            <label for="brown-rice">Arroz integral</label>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <button class="qty-btn" id="decrease-qty">-</button>
+                        <input type="number" id="product-qty" value="1" min="1" max="10">
+                        <button class="qty-btn" id="increase-qty">+</button>
+                    </div>
+                    
+                    <div class="observation-field">
+                        <textarea placeholder="Observações (ex: bem passado, sem cebola...)" id="product-obs"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-secondary" id="cancel-modal">Cancelar</button>
+                    <button class="btn-primary" id="add-to-cart-modal">Adicionar ao carrinho</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Tracking Modal -->
+        <div id="tracking-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Acompanhar entrega</h3>
+                    <button class="close-modal" id="close-tracking">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="order-status-tracking">
+                        <div class="status-step completed">
+                            <div class="step-icon"><i class="fas fa-check"></i></div>
+                            <div class="step-label">Pedido confirmado</div>
+                            <div class="step-time">18:15</div>
+                        </div>
+                        <div class="status-step completed">
+                            <div class="step-icon"><i class="fas fa-utensils"></i></div>
+                            <div class="step-label">Em preparo</div>
+                            <div class="step-time">18:20</div>
+                        </div>
+                        <div class="status-step active">
+                            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+                            <div class="step-label">Saiu para entrega</div>
+                            <div class="step-time">18:45</div>
+                        </div>
+                        <div class="status-step pending">
+                            <div class="step-icon"><i class="fas fa-home"></i></div>
+                            <div class="step-label">Entregue</div>
+                            <div class="step-time">--:--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-map">
+                        <div class="map-placeholder">
+                            <i class="fas fa-map"></i>
+                            <p>Mapa em tempo real</p>
+                            <small>Entregador a 5 minutos do destino</small>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-info">
+                        <div class="delivery-person">
+                            <i class="fas fa-user-circle"></i>
+                            <div>
+                                <strong>João</strong>
+                                <span>Seu entregador</span>
+                            </div>
+                        </div>
+                        <div class="delivery-contact">
+                            <button class="icon-btn"><i class="fab fa-whatsapp"></i></button>
+                            <button class="icon-btn"><i class="fas fa-phone"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" id="close-tracking-btn">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
